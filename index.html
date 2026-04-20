@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Pembayaran - Modern Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="main">
+        <div class="glass-container">
+            <header class="header">
+                <h1><i class="fas fa-calculator"></i> Hitung Pembayaran</h1>
+                <p>Pilih jumlah barang alat tulis untuk hitung total, diskon & bonus!</p>
+            </header>
+
+            <section class="prices-section">
+                <h2><i class="fas fa-tag"></i> Daftar Harga</h2>
+                <div class="prices-grid">
+                    <div class="price-card">
+                        <i class="fas fa-pencil-alt"></i>
+                        <span>Pensil</span>
+                        <strong>Rp 5.000</strong>
+                    </div>
+                    <div class="price-card">
+                        <i class="fas fa-eraser"></i>
+                        <span>Penghapus</span>
+                        <strong>Rp 8.000</strong>
+                    </div>
+                    <div class="price-card">
+                        <i class="fas fa-pen"></i>
+                        <span>Pulpen</span>
+                        <strong>Rp 2.000</strong>
+                    </div>
+                    <div class="price-card">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Tipe-X</span>
+                        <strong>Rp 5.000</strong>
+                    </div>
+                    <div class="price-card">
+                        <i class="fas fa-tags"></i>
+                        <span>Label</span>
+                        <strong>Rp 7.000</strong>
+                    </div>
+                </div>
+            </section>
+
+            <form class="input-section">
+                <div class="input-group">
+                    <label for="pensil">
+                        <i class="fas fa-pencil-alt"></i> Jumlah Pensil
+                    </label>
+                    <input type="number" id="pensil" min="0" value="0">
+                </div>
+                <div class="input-group">
+                    <label for="penghapus">
+                        <i class="fas fa-eraser"></i> Jumlah Penghapus
+                    </label>
+                    <input type="number" id="penghapus" min="0" value="0">
+                </div>
+                <div class="input-group">
+                    <label for="pulpen">
+                        <i class="fas fa-pen"></i> Jumlah Pulpen
+                    </label>
+                    <input type="number" id="pulpen" min="0" value="0">
+                </div>
+                <div class="input-group">
+                    <label for="tipex">
+                        <i class="fas fa-paint-brush"></i> Jumlah Tipe-X
+                    </label>
+                    <input type="number" id="tipex" min="0" value="0">
+                </div>
+                <div class="input-group">
+                    <label for="label">
+                        <i class="fas fa-tags"></i> Jumlah Label
+                    </label>
+                    <input type="number" id="label" min="0" value="0">
+                </div>
+            </form>
+
+            <div class="action-section">
+                <button type="button" onclick="hitungPembayaran()">
+                    <i class="fas fa-calculate"></i> Hitung Total
+                </button>
+                <button type="button" onclick="resetForm()" style="display:none;" id="resetBtn">
+                    <i class="fas fa-refresh"></i> Reset
+                </button>
+            </div>
+
+            <section class="results-section" id="results" style="opacity:0;">
+                <div class="result-item">
+                    <label>Total Pembayaran:</label>
+                    <span id="totalPembayaran">Rp. 0</span>
+                </div>
+                <div class="result-item">
+                    <label>Diskon:</label>
+                    <span id="diskon">Rp. 0</span>
+                </div>
+                <div class="result-item highlight">
+                    <label>Total Setelah Diskon:</label>
+                    <span id="totalSetelahDiskon">Rp. 0</span>
+                </div>
+                <div class="result-item bonus">
+                    <label>Bonus:</label>
+                    <span id="bonus">Tidak ada</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
